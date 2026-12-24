@@ -1513,9 +1513,8 @@
 (function () {
   var MAP = { cover: "./IMG_7383.jpeg", end: "./IMG_7384.png" };
   function syncFrames() {
-    var imgs = Array.prototype.slice.call(document.querySelectorAll("img"));
-    imgs.forEach(function (img, i) {
-      var target = i === 0 ? MAP.cover : (i === imgs.length - 1 && imgs.length > 1 ? MAP.end : null);
+    document.querySelectorAll("img").forEach(function (img, i, all) {
+      var target = i === 0 ? MAP.cover : (i === all.length - 1 && all.length > 1 ? MAP.end : null);
       if (target && img.getAttribute("src") !== target) {
         img.src = target;
         img.classList.add("visible");
@@ -1525,9 +1524,8 @@
     document.querySelectorAll(".frame-placeholder").forEach(function (el) {
       el.style.display = "none";
     });
-    Array.prototype.slice.call(document.querySelectorAll("p, span, div, button")).forEach(function (el) {
-      var txt = (el.textContent || "").trim();
-      if (txt === "Ingen bild vald ännu") {
+    document.querySelectorAll("p, span, small, label, em, strong, button").forEach(function (el) {
+      if (el.children.length === 0 && (el.textContent || "").trim() === "Ingen bild vald ännu") {
         el.style.display = "none";
       }
     });
