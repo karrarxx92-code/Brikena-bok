@@ -1525,10 +1525,16 @@
     document.querySelectorAll(".frame-placeholder").forEach(function (el) {
       el.style.display = "none";
     });
+    Array.prototype.slice.call(document.querySelectorAll("p, span, div, button")).forEach(function (el) {
+      var txt = (el.textContent || "").trim();
+      if (txt === "Ingen bild vald ännu") {
+        el.style.display = "none";
+      }
+    });
   }
   syncFrames();
   setInterval(syncFrames, 400);
-})();  buildToc();
+})(); buildToc();
       renderPage(0);
     })();
   </script>
