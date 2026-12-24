@@ -1525,7 +1525,8 @@
       el.style.display = "none";
     });
     document.querySelectorAll("p, span, small, label, em, strong, button").forEach(function (el) {
-      if (el.children.length === 0 && (el.textContent || "").trim() === "Ingen bild vald ännu") {
+      var txt = (el.textContent || "").trim();
+      if (el.children.length === 0 && (txt === "Ingen bild vald ännu" || txt === "Välj bild")) {
         el.style.display = "none";
       }
     });
