@@ -1514,7 +1514,11 @@
       /* =====================================================================
          7. IMMEDIATE BOOT
          ===================================================================== */
-      buildToc();
+      var imgs = document.querySelectorAll("img.frame-img");
+if (imgs[0]) { imgs[0].src = "./IMG_7383.jpeg"; imgs[0].classList.add("visible"); }
+if (imgs[1]) { imgs[1].src = "./IMG_7384.png"; imgs[1].classList.add("visible"); }
+document.querySelectorAll(".frame-placeholder").forEach(function (el) { el.style.display = "none"; });
+    buildToc();
       renderPage(0);
     })();
   </script>
