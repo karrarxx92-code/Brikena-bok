@@ -1510,15 +1510,28 @@
           else goToPage(currentPage - 1, -1);
         }
       }, { passive: true });
-
-      /* =====================================================================
-         7. IMMEDIATE BOOT
-         ===================================================================== */
-      var imgs = document.querySelectorAll("img.frame-img");
-if (imgs[0]) { imgs[0].src = "./IMG_7383.jpeg"; imgs[0].classList.add("visible"); }
-if (imgs[1]) { imgs[1].src = "./IMG_7384.png"; imgs[1].classList.add("visible"); }
-document.querySelectorAll(".frame-placeholder").forEach(function (el) { el.style.display = "none"; });
-    buildToc();
+var presetImgs = {
+  cover: "./IMG_7383.jpeg",
+  end: "./IMG_7384.png"
+};
+function applyPresetFrames() {
+  var frames = document.querySelectorAll("img.frame-img");
+  if (frames[0] && !frames[0].dataset.presetDone) {
+    frames[0].src = presetImgs.cover;
+    frames[0].classList.add("visible");
+    frames[0].dataset.presetDone = "1";
+  }
+  if (frames[1] && !frames[1].dataset.presetDone) {
+    frames[1].src = presetImgs.end;
+    frames[1].classList.add("visible");
+    frames[1].dataset.presetDone = "1";
+  }
+  document.querySelectorAll(".frame-placeholder").forEach(function (el) {
+    el.style.display = "none";
+  });
+}
+setTimeout(applyPresetFrames, 120);
+setTimeout(applyPresetFrames, 600);  buildToc();
       renderPage(0);
     })();
   </script>
