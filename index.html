@@ -1529,7 +1529,7 @@
       if (el.children.length === 0 && (txt === "Ingen bild vald ännu" || txt === "Välj bild")) {
         el.style.display = "none";
       }
-    });     document.querySelectorAll("p, div, span").forEach(function (el) {
+    });        document.querySelectorAll("p, div, span").forEach(function (el) {
       var current = (el.textContent || "").trim();
       if (
         el.children.length === 0 &&
@@ -1538,10 +1538,9 @@
           current.indexOf("Vissa band slits inte av avstånd") !== -1
         )
       ) {
-        el.textContent = "Vissa band slits inte av avstånd eller tystnad; de bara drar sig undan i skuggan tills det är dags att prövas på nytt, Brikena — inget är slut förrän tiden själv säger det.";
+        el.textContent = "Vissa band slits inte av avstånd eller tystnad; de bara drar sig undan i skuggan tills det är dags att prövas på nytt, Brikena \u2014 inget är slut förrän tiden själv säger det.";
       }
     });
-  }
   }
   syncFrames();
   setInterval(syncFrames, 400);
